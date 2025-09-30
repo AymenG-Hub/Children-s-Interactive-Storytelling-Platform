@@ -1,0 +1,26 @@
+# Process to launch the application
+
+1. Open a terminal and navigate to the `HISTOIRESENFANTS` folder:
+    ```
+    cd */HistoiresEnfants
+    ```
+
+2. Navigate to the `backend` folder:
+    ```
+    cd backend
+    ```
+
+3. Start the server by running the following command:
+    ```
+    node index.js
+    ```
+
+4. The server should now be running.
+
+5. Open your web browser and drag and drop the HTML file located in the `frontend` folder into the browser's address bar.
+
+**Note:** Please be aware that the project contains my personal key, which I will remove soon. Each API call will deduct money from my wallet.
+
+## Project Continuation
+
+If someone wants to continue the project, they need to create a new key in the `.env` file and add it. In the `backend`, we handle the API calls: one to generate the story, one to summarize the scene in a few words for better input for image generation, and finally the call to DALL-E to create the image. In the `frontend`, we manage all the HCI aspects and the display of information.

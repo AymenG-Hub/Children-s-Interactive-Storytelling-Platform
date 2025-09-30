@@ -1,0 +1,290 @@
+.hidden {
+  display: none;
+}
+
+body {
+  margin: 0;
+  font-family: "Arial", sans-serif;
+  padding: 0;
+}
+
+.welcome-screen-class {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-image: url("outerwild.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.loading-gif {
+  margin-top: 20px;
+  width: 40vw; /* Ajuste la taille du GIF selon tes besoins */
+  height: auto;
+}
+
+/* Styles pour l'écran de l'histoire (inchangés) */
+.container {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100vh;
+  background-color: white;
+  overflow: hidden;
+  position: relative;
+}
+
+.image-section {
+  background-color: #333;
+  background-size: cover;
+  width: 50%;
+}
+
+.video-section {
+  background-color: #333;
+  width: 50%;
+}
+
+#image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#title {
+  color: white;
+}
+
+#description {
+  color: white;
+}
+
+.text-section {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: #ffffff;
+  background-image: url("fond_text_outer.gif"); 
+  background-size: cover;
+  font-family: "Arial", sans-serif; 
+  font-size: 2em;
+  width: 50%;
+}
+
+h1 {
+  font-size: 2em;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+p {
+  font-size: 1.1em;
+  line-height: 1.5;
+  color: #666;
+}
+
+.nav-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 1.5em;
+  border-radius: 5px;
+}
+
+.left-button {
+  left: 10px;
+}
+
+.right-button {
+  right: 10px;
+}
+
+.nav-button:hover {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.button-50 {
+  background-color: rgba(38, 34, 247, 0.301);
+  border: 1px solid #000;
+  border-radius: 4px;
+  box-shadow: 0 15px 30px -5px;
+  box-sizing: border-box;
+  color: linear-gradient(144deg, #af40ff, #5b42f3 50%, #00ddeb);
+  cursor: pointer;
+  display: inline-block;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 20px;
+  margin: 0 5px 10px 0;
+  width: 400px;
+  height: 120px;
+  padding: 12px 40px;
+  vertical-align: middle;
+}
+
+.title-text {
+  position: absolute;
+  top: 50px; /* Ajuste la position verticale initiale */
+  left: 50%; /* Centre horizontalement */
+  transform: translateX(-50%); /* Conserve le centrage horizontal */
+  font-size: 5rem; /* Taille du texte */
+  color: white; /* Couleur du texte */
+  text-shadow: 2px 2px 0 #000, 4px 4px 0 #333, 6px 6px 0 #555;
+  animation: floating 3s infinite ease-in-out; /* Animation uniquement verticale */
+  text-align: center;
+  z-index: 10; /* Assure que le titre reste visible au-dessus */
+}
+
+@keyframes floating {
+  0% {
+    transform: translateX(-50%) translateY(0); /* Centré et position de départ */
+  }
+  50% {
+    transform: translateX(-50%) translateY(-20px); /* Déplace vers le haut */
+  }
+  100% {
+    transform: translateX(-50%) translateY(0); /* Retour à la position initiale */
+  }
+}
+
+
+
+.home-button {
+  position: absolute;
+  top: 20px;
+  background-color: #523813;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1.5rem;
+  border-radius: 5px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.home-button:hover {
+  background-color: #0056b3;
+}
+
+/* Musique */
+
+.audio-controls {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#audio-controls button,
+#audio-controls input[type="range"] {
+  cursor: pointer;
+}
+
+
+/* styles phrases dynamiques */
+/* Animation pour le changement de couleur */
+@keyframes colorChange {
+  0% {
+    color: #ffd700; /* Doré final directement appliqué */
+    opacity: 0.9; /* Opacité initiale */
+  }
+  100% {
+    color: #ffd700; /* Doré final maintenu */
+    opacity: 0.9; /* Opacité finale (si tu veux la garder constante) */
+  }
+}
+
+/* Appliquer le flottement au conteneur de texte entier */
+@keyframes textFloating {
+  0%, 100% {
+    transform: translateY(0); /* Position initiale */
+  }
+  50% {
+    transform: translateY(-20px); /* Monte de 20px */
+  }
+}
+
+/* Appliquer le flottement à l'élément parent .dynamic-text */
+.dynamic-text {
+  display: inline-block;
+  animation: textFloating 3s infinite ease-in-out; /* Applique l'animation de flottement à l'ensemble du texte */
+  animation-delay: 0s; /* Réinitialise le délai pour une transition continue */
+}
+
+/* Appliquer l'animation de couleur à chaque lettre */
+.letter {
+  display: inline-block;
+  font-size: 3rem;
+  color: white; /* Couleur initiale */
+  text-shadow: 2px 2px 0 #000, 4px 4px 0 #333, 6px 6px 0 #555; /* Ombres pour améliorer la lisibilité */
+  
+  /* Appliquer l'animation de changement de couleur */
+  animation: colorChange 90s linear forwards;
+  
+  /* Décalage progressif pour chaque lettre */
+  animation-delay: calc(var(--i) * 0.5s); /* Décale chaque lettre progressivement */
+}
+
+
+/* TTS button */
+.tts-button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1.5rem;
+  border-radius: 5px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.tts-button:hover {
+  background-color: #0056b3;
+}
+
+
+/* Bouton interogation */
+#help-icon-container {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+#help-icon {
+  font-size: 24px;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+#help-search-container {
+  position: absolute;
+  top: 40px;
+  right: 10px;
+}
+
+#help-search-input {
+  display: block;
+  padding: 5px;
+  font-size: 16px;
+  width: 200px;
+}

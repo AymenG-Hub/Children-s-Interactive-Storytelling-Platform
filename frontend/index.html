@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dream Teller</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Audio Player -->
+    <div class="audio-controls">
+      <button id="mute-button" onclick="toggleMute()">🔊</button>
+      <input 
+        id="volume-slider" 
+        type="range" 
+        min="0" 
+        max="1" 
+        step="0.01" 
+        title="Volume Slider"
+        onchange="changeVolume(this.value)" 
+      />
+      <audio id="background-music" autoplay>
+        <source src="14.3 Billion Years.mp3" type="audio/mpeg" />
+        Votre navigateur ne supporte pas l'élément audio.
+      </audio>
+      
+    </div>
+
+    <div id="welcome-screen" class="welcome-screen-class">
+      <div id="help-icon-container">
+        <button id="help-icon" onclick="toggleHelpSearch()">❓</button>
+        <div id="help-search-container" class="hidden">
+          <input
+            type="text"
+            id="help-search-input"
+            placeholder="Search..."
+            onkeypress="searchHelp(event)"
+          />
+        </div>
+      </div>
+      
+      <h1 id="titre" class="title-text">Outer Wilds</h1>
+      <div id="generate-button">
+        <button class="button-50" onclick="generateStory()">
+          Generate a Story
+        </button>
+      </div>
+      <div id="loading-messages" class="hidden">
+        <h1 class="dynamic-text"></h1>
+      </div>      
+    </div>
+
+    <div id="story-screen" class="hidden">
+      <button class="home-button" onclick="returnHome()">🏠 Home</button>
+      <button id="tts-button" class="tts-button" onclick="triggerTTS()">🔊 Listen</button>
+      <div class="container">
+        <button class="nav-button left-button" onclick="previousScene()">
+          &#9664;
+        </button>
+
+        <div class="image-section" id="image-div">
+          <img src="" alt="Image" class="responsive-image" id="image" />
+        </div>
+        <div class="video-section hidden" id="video-div">
+          <video autoplay loop
+            src=""
+            alt="Video"
+            class="responsive-video"
+            id="video"
+            controls
+          ></video>
+        </div>
+
+        <div class="text-section">
+          <h1 id="title">Titre</h1>
+          <p id="description">Description</p>
+        </div>
+
+        <button class="nav-button right-button" onclick="nextScene()">
+          &#9654;
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      const synth = window.speechSynthesis;
+      let voices = [];
+
+      // Fonction pour initialiser les voix disponibles
+      function populateVoiceList() {
+        voices = synth.getVoices();
+        voices.forEach((voice) => {
+          console.log(`Voice: ${voice.name} (${voice.lang})`);
+        });
+      }
+
+      // Charger les voix à l'initialisation
+      populateVoiceList();
+      if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = populateVoiceList;
+      }
+
+      function triggerTTS() {
+      const text = document.getElementById("description").innerText; // Récupère le texte de la description
+      const utterThis = new SpeechSynthesisUtterance(text);
+
+      // Rechercher une voix anglaise
+      const selectedVoice =
+        voices.find((v) => v.lang === "en-US") || // Priorité à l'anglais américain
+        voices.find((v) => v.lang === "en-GB") || // Sinon, anglais britannique
+        voices.find((v) => v.lang.startsWith("en")) || // Toute voix anglaise
+        voices[0]; // Si aucune voix anglaise, utilise la première voix disponible
+
+      utterThis.voice = selectedVoice;
+
+      // Lire le texte
+      console.log(`Lecture de : "${text}" avec la voix : ${selectedVoice.name} (${selectedVoice.lang})`);
+      synth.speak(utterThis);
+      }
+
+    </script>
+  </body>
+</html>
